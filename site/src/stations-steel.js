@@ -22,26 +22,27 @@ export function buildSteelStations(scene) {
     map: steelTex.map,
     bumpMap: steelTex.bumpMap,
     bumpScale: 0.03,
-    roughness: 0.52,
-    metalness: 0.84,
-    color: 0x9aa2ad,
+    roughness: 0.44,
+    metalness: 0.72,
+    color: 0xc2cad6,
   })
   const darkIron = new THREE.MeshStandardMaterial({
-    color: 0x1e2026,
-    roughness: 0.62,
-    metalness: 0.78,
+    color: 0x484e5c,
+    roughness: 0.5,
+    metalness: 0.68,
   })
   const brickMat = new THREE.MeshStandardMaterial({
     map: brickTex.map,
     bumpMap: brickTex.bumpMap,
     bumpScale: 0.05,
-    roughness: 0.9,
+    roughness: 0.84,
     metalness: 0.06,
+    color: 0xd9c2b2,
   })
   const graphiteMat = new THREE.MeshStandardMaterial({
-    color: 0x16171a,
-    roughness: 0.44,
-    metalness: 0.42,
+    color: 0x3b3f4a,
+    roughness: 0.36,
+    metalness: 0.45,
   })
   const moltenMat = createMoltenPoolMaterial({ isSlag: false })
   const slagMat = createMoltenPoolMaterial({ isSlag: true })
@@ -327,7 +328,7 @@ export function buildSteelStations(scene) {
   const lancePipe = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 4.4, 14), steelMat)
   lancePipe.position.y = 1.6
   const lanceJet = new THREE.Mesh(
-    new THREE.ConeGeometry(0.55, 2.2, 16, 1, true),
+    new THREE.ConeGeometry(0.42, 1.3, 16, 1, true),
     new THREE.MeshBasicMaterial({
       color: new THREE.Color(2.2, 1.55, 0.85),
       transparent: true,
@@ -337,7 +338,7 @@ export function buildSteelStations(scene) {
       side: THREE.DoubleSide,
     })
   )
-  lanceJet.position.y = -1.6
+  lanceJet.position.y = -0.65
   lanceGroup.add(lancePipe, lanceJet)
   st10.add(lanceGroup)
 
@@ -351,15 +352,15 @@ export function buildSteelStations(scene) {
   convPlume.position.set(0, 7.85, 0)
   st10.add(convPlume)
 
-  // Два ковша внизу под конвертером (стальной слева, шлаковая чаша справа) + струя слива
-  const steelLadle = createLadle(0.85)
-  steelLadle.position.set(-2.35, 0, 0.65)
+  // Два ковша перед опорами конвертера (стальной слева, шлаковая чаша справа — не пересекают стойки)
+  const steelLadle = createLadle(0.82)
+  steelLadle.position.set(-2.45, 0, 1.75)
   const slagPot = createLadle(0.72)
-  slagPot.position.set(2.15, 0, 0.65)
+  slagPot.position.set(2.45, 0, 1.75)
   st10.add(steelLadle, slagPot)
 
   const convPourStream = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.07, 2.6, 10), streamMat)
-  convPourStream.position.set(-2.35, 2.3, 0.55)
+  convPourStream.position.set(-2.45, 2.3, 1.65)
   convPourStream.visible = false
   st10.add(convPourStream)
 

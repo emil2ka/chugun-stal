@@ -280,8 +280,8 @@ export const FilmVignetteShader = {
   uniforms: {
     tDiffuse: { value: null },
     uTime: { value: 0 },
-    uGrain: { value: 0.013 },
-    uVignette: { value: 0.38 },
+    uGrain: { value: 0.011 },
+    uVignette: { value: 0.22 },
   },
   vertexShader: /* glsl */ `
     varying vec2 vUv;
@@ -305,10 +305,10 @@ export const FilmVignetteShader = {
       vec4 tex = texture2D(tDiffuse, vUv);
       vec3 col = tex.rgb;
 
-      // Мягкая кинематографическая виньетка
+      // Мягкая кинематографическая виньетка (не проваливает углы в черноту)
       vec2 d = vUv - 0.5;
-      float vig = 1.0 - dot(d, d) * (1.65 * uVignette);
-      col *= clamp(vig, 0.32, 1.0);
+      float vig = 1.0 - dot(d, d) * (1.35 * uVignette);
+      col *= clamp(vig, 0.65, 1.0);
 
       // Лёгкое плёночное зерно (сильнее в тенях, не пачкает яркий расплав)
       float g = (rand2(vUv * vec2(1280.0, 720.0) + fract(uTime) * 37.0) - 0.5) * uGrain;

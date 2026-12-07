@@ -33,9 +33,9 @@ export function buildRawStations(scene) {
   })
   const tableMat = new THREE.MeshStandardMaterial({
     map: steelTex.map,
-    roughness: 0.52,
-    metalness: 0.78,
-    color: 0x353942,
+    roughness: 0.46,
+    metalness: 0.68,
+    color: 0x626978,
   })
 
   // =========================================================================
@@ -269,7 +269,7 @@ export function buildRawStations(scene) {
 
   // 1) Промышленная руда (глыбы буро-красного железняка)
   const gOre = new THREE.Group()
-  const oreMat = new THREE.MeshStandardMaterial({ color: 0x4f2319, roughness: 0.65, metalness: 0.42 })
+  const oreMat = new THREE.MeshStandardMaterial({ color: 0x7c3626, roughness: 0.56, metalness: 0.36 })
   for (let i = 0; i < 6; i++) {
     const g = new THREE.DodecahedronGeometry(0.28 + (i === 0 ? 0.18 : 0.06 * (i % 3)), 0)
     const rock = new THREE.Mesh(g, oreMat)
@@ -296,7 +296,7 @@ export function buildRawStations(scene) {
 
   // 3) Топливо: пористый кокс + угольный пласт (слайд 6: каменный уголь -> кокс при 1000 °C)
   const gFuel = new THREE.Group()
-  const cokeMat = new THREE.MeshStandardMaterial({ color: 0x16171b, roughness: 0.92, metalness: 0.18 })
+  const cokeMat = new THREE.MeshStandardMaterial({ color: 0x343842, roughness: 0.82, metalness: 0.22 })
   const emberMat = new THREE.MeshStandardMaterial({
     color: 0x24130e,
     emissive: new THREE.Color(0xff4a0a),
@@ -351,10 +351,10 @@ export function buildRawStations(scene) {
   root.add(st02)
 
   // =========================================================================
-  // СТАНЦИЯ 03 (#rudy, x = -12): 4 вращающихся минерала железных руд
+  // СТАНЦИЯ 03 (#rudy, x = -14.5): 4 вращающихся минерала железных руд
   // =========================================================================
   const st03 = new THREE.Group()
-  st03.position.set(-12, 0, 0)
+  st03.position.set(-14.5, 0, 0)
 
   const mineralHolders = []
   const orePositions = [
@@ -375,9 +375,9 @@ export function buildRawStations(scene) {
     st03.add(ped)
 
     const mat = new THREE.MeshStandardMaterial({
-      color: idx === 0 ? 0x525a6a : ore.color,
-      roughness: Math.max(0.28, ore.roughness - 0.08),
-      metalness: Math.min(0.65, ore.metalness),
+      color: idx === 0 ? 0x6c7588 : idx === 3 ? 0x6e3a3e : ore.color,
+      roughness: Math.max(0.26, ore.roughness - 0.12),
+      metalness: Math.min(0.58, ore.metalness),
       flatShading: idx !== 1,
     })
 

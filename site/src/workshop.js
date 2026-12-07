@@ -17,26 +17,38 @@ export function buildWorkshop(scene) {
 
   const steel = createDarkSteelTextures()
 
-  // 1. Длинный влажный бетонный пол цеха
+  // 1. Влажный бетонный пол цеха (тёмный графитовый бетон с мягкими бликами, без пересвеченного горизонта)
   const floorMat = new THREE.MeshStandardMaterial({
     map: concrete.map,
     bumpMap: concrete.bumpMap,
     bumpScale: 0.03,
     roughnessMap: concrete.roughnessMap,
-    roughness: 0.56,
-    metalness: 0.25,
+    roughness: 0.72,
+    metalness: 0.14,
+    color: new THREE.Color(0x525763),
   })
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(210, 68), floorMat)
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(220, 64), floorMat)
   floor.rotation.x = -Math.PI / 2
-  floor.position.set(34, 0, 0)
+  floor.position.set(34, 0, 2)
   floor.receiveShadow = true
   group.add(floor)
 
+  // Задняя стена пролёта цеха (убирает резкий край горизонта, даёт глубину интерьера)
+  const wallMat = new THREE.MeshStandardMaterial({
+    map: steel.map,
+    roughness: 0.85,
+    metalness: 0.35,
+    color: new THREE.Color(0x20232b),
+  })
+  const backWall = new THREE.Mesh(new THREE.PlaneGeometry(220, 28), wallMat)
+  backWall.position.set(34, 14, -12.8)
+  group.add(backWall)
+
   const girderMat = new THREE.MeshStandardMaterial({
     map: steel.map,
-    roughness: 0.66,
-    metalness: 0.74,
-    color: new THREE.Color(0x282b33),
+    roughness: 0.58,
+    metalness: 0.65,
+    color: new THREE.Color(0x565d6e),
   })
 
   // 2. Пролёт цеха: ритмичный ряд задних стальных колонн (через каждые 14 единиц)
@@ -79,63 +91,77 @@ export function buildWorkshop(scene) {
 
   scene.add(group)
 
-  // 3. Освещение: 5 производительных источников — 100% в честной тёплой шкале расплава
+  // 3. Сбалансированное цеховое освещение: тёплый жар расплава + читаемый верхний свет пролёта
   const lights = {}
 
   // Свет горна домны (управляется розжигом и дутьём)
-  lights.hearth = new THREE.PointLight(0xffb862, 34, 28, 1.6)
-  lights.hearth.position.set(0.0, 2.45, 1.75)
+  lights.hearth = new THREE.PointLight(0xffb862, 42, 32, 1.5)
+  lights.hearth.position.set(0.0, 2.45, 1.85)
   lights.hearth.castShadow = true
   lights.hearth.shadow.mapSize.set(1024, 1024)
   lights.hearth.shadow.bias = -0.0008
   lights.hearth.shadow.normalBias = 0.04
   scene.add(lights.hearth)
 
-  lights.bosh = new THREE.PointLight(0xff8424, 28, 25, 1.6)
-  lights.bosh.position.set(0.1, 4.6, 2.6)
+  lights.bosh = new THREE.PointLight(0xff8a2c, 34, 28, 1.5)
+  lights.bosh.position.set(0.1, 4.6, 2.8)
   scene.add(lights.bosh)
 
-  // Подвижный свет активной станции (следует за камерой по цеху — 60 FPS везде!)
-  lights.focus = new THREE.PointLight(0xff8c2e, 34, 30, 1.45)
-  lights.focus.position.set(0, 5.2, 4.5)
+  // Подвижный ключевой свет активной станции (всегда чётко подсвечивает текущий агрегат/предметы)
+  lights.focus = new THREE.PointLight(0xffb26b, 95, 42, 1.3)
+  lights.focus.position.set(0, 5.8, 6.2)
   scene.add(lights.focus)
 
-  lights.rim = new THREE.PointLight(0xff6218, 22, 30, 1.55)
-  lights.rim.position.set(-4, 4.2, -3.5)
+  // Тёплый контровой свет сбоку/сзади для объёма силуэтов
+  lights.rim = new THREE.PointLight(0xff7d32, 46, 38, 1.4)
+  lights.rim.position.set(-4.5, 5.2, -3.5)
   scene.add(lights.rim)
 
-  // Тёмный полусферический свет, чтобы сталь и силуэты читались в ночном цехе
-  const hemi = new THREE.HemisphereLight(0x232734, 0x260f05, 0.42)
+  // Направленный верхне-фронтальный свет пролёта цеха — даёт чёткую форму, фаски и текстуры на всех 16 остановках
+  lights.keyDir = new THREE.DirectionalLight(0xe4e9f5, 1.25)
+  lights.keyDir.position.set(-14, 24, 20)
+  scene.add(lights.keyDir)
+
+  // Тёплая встречная подсветка снизу-справа (имитация жара цеха, раскрывает тёмную сталь и кирпич)
+  lights.warmDir = new THREE.DirectionalLight(0xff9c52, 0.85)
+  lights.warmDir.position.set(16, 7, 14)
+  scene.add(lights.warmDir)
+
+  // Полусферический свет (холодный стальной верх + тёплый отблеск пола)
+  const hemi = new THREE.HemisphereLight(0x7c879e, 0x5c2c16, 1.05)
   scene.add(hemi)
 
   let ignite = 1.0
-  const focusTargetPos = new THREE.Vector3(0, 5.2, 4.5)
-  const focusTargetColor = new THREE.Color(0xff8c2e)
-  let focusTargetInt = 20
+  const focusTargetPos = new THREE.Vector3(0, 5.8, 6.2)
+  const focusTargetColor = new THREE.Color(0xffb26b)
+  let focusTargetInt = 52
 
   function setIgnite(v) {
     ignite = THREE.MathUtils.clamp(v, 0.02, 1.3)
   }
 
-  function setStationLight(x, y, z, colorHex = 0xff8c2e, intensity = 30) {
-    focusTargetPos.set(x, y, z)
+  function setStationLight(x, y, z, colorHex = 0xffa858, intensity = 85) {
+    focusTargetPos.set(x, y + 0.8, z + 1.8)
     focusTargetColor.setHex(colorHex)
     focusTargetInt = intensity
   }
 
   function update(elapsed) {
-    const f1 = Math.sin(elapsed * 5.2) * 0.045 + Math.sin(elapsed * 11.7) * 0.025
-    const f2 = Math.cos(elapsed * 3.9 + 1.2) * 0.05 + Math.sin(elapsed * 8.3) * 0.02
+    const f1 = Math.sin(elapsed * 5.2) * 0.04 + Math.sin(elapsed * 11.7) * 0.02
+    const f2 = Math.cos(elapsed * 3.9 + 1.2) * 0.04 + Math.sin(elapsed * 8.3) * 0.02
 
-    lights.hearth.intensity = 34 * ignite * (1 + f1)
-    lights.bosh.intensity = 28 * ignite * (1 + f2)
+    lights.hearth.intensity = 42 * ignite * (1 + f1)
+    lights.bosh.intensity = 34 * ignite * (1 + f2)
+    lights.keyDir.intensity = 0.45 + 0.8 * Math.min(1, ignite)
+    lights.warmDir.intensity = 0.25 + 0.65 * Math.min(1, ignite)
+    hemi.intensity = 0.48 + 0.58 * Math.min(1, ignite)
 
-    lights.focus.position.lerp(focusTargetPos, 0.08)
-    lights.focus.color.lerp(focusTargetColor, 0.08)
-    lights.focus.intensity += (focusTargetInt * (1 + f1 * 0.5) - lights.focus.intensity) * 0.08
+    lights.focus.position.lerp(focusTargetPos, 0.1)
+    lights.focus.color.lerp(focusTargetColor, 0.1)
+    lights.focus.intensity += (focusTargetInt * (1 + f1 * 0.4) - lights.focus.intensity) * 0.1
 
-    lights.rim.position.set(lights.focus.position.x - 4.2, 4.8, -3.2)
-    lights.rim.intensity = 18 * Math.max(0.35, ignite)
+    lights.rim.position.set(lights.focus.position.x - 4.5, 5.4, -3.2)
+    lights.rim.intensity = 42 * Math.max(0.45, ignite)
   }
 
   return { group, lights, setIgnite, setStationLight, update }

@@ -37,7 +37,7 @@ function initRenderer() {
       powerPreference: 'high-performance',
     })
     renderer.toneMapping = THREE.ACESFilmicToneMapping
-    renderer.toneMappingExposure = 0.96
+    renderer.toneMappingExposure = 1.18
     renderer.shadowMap.enabled = true
     renderer.shadowMap.type = THREE.PCFSoftShadowMap
     return renderer
@@ -66,10 +66,10 @@ if (renderer) {
   renderer.setSize(width, height)
 
   const scene = new THREE.Scene()
-  scene.background = new THREE.Color(0x0a0a0c)
-  scene.fog = new THREE.FogExp2(0x0b0b0f, 0.032)
+  scene.background = new THREE.Color(0x0d0e13)
+  scene.fog = new THREE.FogExp2(0x0d0e13, 0.022)
   scene.environment = createFoundryEnvMap(renderer)
-  scene.environmentIntensity = 0.85
+  scene.environmentIntensity = 1.35
 
   const camera = new THREE.PerspectiveCamera(isPortrait ? 45 : 36, width / height, 0.1, 160)
 
@@ -88,37 +88,37 @@ if (renderer) {
   // (00 обложка у горна -> 01 изделия -> 02 сырьё -> 03 руды -> 04 домна -> 05 плавка -> 06 чугун -> ... -> 15 отчёт)
   const STOP_RIGS = [
     // 00 #start — домна в разрезе (разжигается при удержании!)
-    { pos: [0.55, 4.68, 16.0], look: [-0.15, 4.55, 0.0], light: [0, 4.5, 4.2, 0xff8c2e, 26], sparkX: 0 },
+    { pos: [0.55, 4.68, 16.0], look: [-0.15, 4.55, 0.0], light: [0, 5.2, 5.8, 0xffa654, 65], sparkX: 0 },
     // 01 #primenenie (x = -36)
-    { pos: [-35.6, 3.15, 11.2], look: [-36.0, 1.55, 0.0], light: [-36, 4.6, 4.8, 0xffa855, 78], sparkX: -36 },
+    { pos: [-35.6, 3.15, 11.2], look: [-36.0, 1.55, 0.0], light: [-36, 4.8, 5.2, 0xffc078, 125], sparkX: -36 },
     // 02 #syrye (x = -24)
-    { pos: [-23.8, 3.35, 10.4], look: [-24.0, 1.45, 0.0], light: [-24, 4.8, 3.8, 0xffaa58, 76], sparkX: -24 },
-    // 03 #rudy (x = -12)
-    { pos: [-11.8, 3.2, 10.2], look: [-12.0, 2.25, 0.0], light: [-12, 4.4, 4.6, 0xffad5c, 82], sparkX: -12 },
+    { pos: [-23.8, 3.35, 10.4], look: [-24.0, 1.45, 0.0], light: [-24, 5.0, 4.5, 0xffbe74, 125], sparkX: -24 },
+    // 03 #rudy (x = -14.5)
+    { pos: [-14.3, 3.2, 10.2], look: [-14.5, 2.25, 0.0], light: [-14.5, 4.6, 5.2, 0xffc482, 130], sparkX: -14.5 },
     // 04 #domna (x = 0) — динамически смещается по высоте выбранной зоны (200..2000 °C)
-    { pos: [0.55, 4.68, 15.8], look: [-0.15, 4.55, 0.0], light: [0, 4.6, 4.2, 0xff8c2e, 24], sparkX: 0 },
+    { pos: [0.55, 4.68, 15.8], look: [-0.15, 4.55, 0.0], light: [0, 5.4, 5.8, 0xffa654, 68], sparkX: 0 },
     // 05 #plavka (x = 0) — оператор плавки (чуть шире, чтобы видны были и колошник, и лётка)
-    { pos: [-0.4, 6.2, 18.8], look: [-0.3, 5.6, 0.0], light: [0, 5.2, 4.8, 0xff8c2e, 24], sparkX: 0 },
+    { pos: [-0.4, 6.2, 18.8], look: [-0.3, 5.6, 0.0], light: [0, 6.2, 6.4, 0xffa654, 72], sparkX: 0 },
     // 06 #chugun (x = +12) — чугуновозный ковш (вид сверху-спереди в расплав) и горячие чушки
-    { pos: [12.4, 4.65, 10.8], look: [12.0, 1.55, 1.6], light: [12, 4.4, 5.0, 0xff9238, 64], sparkX: 12 },
+    { pos: [12.4, 4.65, 10.8], look: [12.0, 1.55, 1.6], light: [12, 5.0, 5.8, 0xffae62, 115], sparkX: 12 },
     // 07 #voprosy1 (x = +19) — пролёт вдоль колеи
-    { pos: [19.2, 3.6, 12.6], look: [20.5, 2.0, 0.5], light: [19, 4.0, 4.5, 0xff701a, 24], sparkX: 14 },
+    { pos: [19.2, 3.6, 12.6], look: [20.5, 2.0, 0.5], light: [19, 4.6, 5.2, 0xff9a48, 72], sparkX: 14 },
     // 08 #stal (x = +28) — развилка рельсов к 3 агрегатам
-    { pos: [27.2, 4.45, 12.8], look: [28.4, 1.25, 0.8], light: [28, 4.4, 4.5, 0xff8226, 36], sparkX: 28 },
+    { pos: [27.2, 4.45, 12.8], look: [28.4, 1.25, 0.8], light: [28, 5.2, 5.4, 0xffad60, 115], sparkX: 28 },
     // 09 #martin (x = +40) — мартеновская печь в разрезе + регенераторы
-    { pos: [40.2, 3.3, 12.2], look: [40.0, 2.55, 0.0], light: [40, 4.2, 4.6, 0xff7c24, 38], sparkX: 40 },
+    { pos: [40.2, 3.3, 12.2], look: [40.0, 2.55, 0.0], light: [40, 4.8, 5.6, 0xffa452, 105], sparkX: 40 },
     // 10 #konverter (x = +54) — кислородный конвертер 360°
-    { pos: [54.4, 4.35, 13.8], look: [54.0, 3.7, 0.0], light: [54, 5.2, 4.6, 0xff9232, 42], sparkX: 54 },
+    { pos: [54.4, 4.35, 13.8], look: [54.0, 3.7, 0.0], light: [54, 5.8, 5.8, 0xffb264, 115], sparkX: 54 },
     // 11 #elektro (x = +68) — дуговая электропечь (3 электрода)
-    { pos: [68.4, 3.85, 12.2], look: [68.0, 2.75, 0.0], light: [68, 4.8, 4.4, 0xffa852, 40], sparkX: 68 },
+    { pos: [68.4, 3.85, 12.2], look: [68.0, 2.75, 0.0], light: [68, 5.4, 5.4, 0xffba72, 110], sparkX: 68 },
     // 12 #sravnenie (x = +82) — 3 агрегата рядом
-    { pos: [82.0, 3.45, 14.2], look: [82.0, 1.65, 0.0], light: [82, 4.6, 5.2, 0xff8528, 36], sparkX: 82 },
+    { pos: [82.0, 3.45, 14.2], look: [82.0, 1.65, 0.0], light: [82, 5.2, 6.0, 0xffb266, 115], sparkX: 82 },
     // 13 #voprosy2 (x = +90)
-    { pos: [90.0, 3.8, 14.5], look: [85.0, 2.1, 0.0], light: [86, 4.5, 4.5, 0xff701c, 26], sparkX: 82 },
+    { pos: [90.0, 3.8, 14.5], look: [85.0, 2.1, 0.0], light: [86, 5.0, 5.4, 0xff9a4a, 78], sparkX: 82 },
     // 14 #test (x = +98)
-    { pos: [96.0, 4.1, 15.0], look: [84.0, 2.2, 0.0], light: [88, 4.5, 4.5, 0xff6a1a, 24], sparkX: 82 },
+    { pos: [96.0, 4.1, 15.0], look: [84.0, 2.2, 0.0], light: [88, 5.0, 5.4, 0xff9244, 72], sparkX: 82 },
     // 15 #otchet (x = +106)
-    { pos: [102.0, 4.4, 15.6], look: [86.0, 2.4, 0.0], light: [90, 4.5, 4.5, 0xff6a1a, 20], sparkX: 82 },
+    { pos: [102.0, 4.4, 15.6], look: [86.0, 2.4, 0.0], light: [90, 5.0, 5.4, 0xff9244, 65], sparkX: 82 },
   ]
 
   // CatmullRom-сплайны для позиции и взгляда камеры (t ∈ [0..1])

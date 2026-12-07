@@ -43,12 +43,12 @@ export function createFirebrickTextures() {
   const rCtx = rgh.getContext('2d')
   const rand = mulberry32(1580)
 
-  // Раствор швов
-  cCtx.fillStyle = '#121011'
+  // Раствор швов (читаемый контраст шамотной кладки)
+  cCtx.fillStyle = '#231d1c'
   cCtx.fillRect(0, 0, w, h)
   bCtx.fillStyle = '#181818'
   bCtx.fillRect(0, 0, w, h)
-  rCtx.fillStyle = '#f2f2f2'
+  rCtx.fillStyle = '#e8e8e8'
   rCtx.fillRect(0, 0, w, h)
 
   const rows = 16
@@ -65,13 +65,13 @@ export function createFirebrickTextures() {
       const bw = cw - mortar
       const bh = rh - mortar
 
-      const shade = 26 + Math.floor(rand() * 24)
-      const warm = Math.floor(rand() * 14)
-      const soot = rand() < 0.25 ? -8 : 0
+      const shade = 64 + Math.floor(rand() * 34)
+      const warm = Math.floor(rand() * 24)
+      const soot = rand() < 0.22 ? -14 : 0
 
-      const cr = Math.max(12, shade + warm + soot)
-      const cg = Math.max(10, shade + Math.floor(warm * 0.45) + soot)
-      const cb = Math.max(10, shade - 3 + soot)
+      const cr = Math.max(36, shade + warm + soot)
+      const cg = Math.max(30, shade + Math.floor(warm * 0.35) - 6 + soot)
+      const cb = Math.max(26, shade - 14 + soot)
 
       cCtx.fillStyle = `rgb(${cr},${cg},${cb})`
       cCtx.fillRect(x, y, bw, bh)
@@ -125,11 +125,11 @@ export function createDarkSteelTextures() {
   const rCtx = rgh.getContext('2d')
   const rand = mulberry32(2026)
 
-  cCtx.fillStyle = '#1b1d22'
+  cCtx.fillStyle = '#383d48'
   cCtx.fillRect(0, 0, w, h)
   bCtx.fillStyle = '#808080'
   bCtx.fillRect(0, 0, w, h)
-  rCtx.fillStyle = '#929292'
+  rCtx.fillStyle = '#888888'
   rCtx.fillRect(0, 0, w, h)
 
   // Полосы стальных листов
@@ -142,16 +142,16 @@ export function createDarkSteelTextures() {
     for (let c = 0; c < platesX; c++) {
       const x = c * pw
       const y = r * ph
-      const v = 22 + Math.floor(rand() * 14)
-      cCtx.fillStyle = `rgb(${v},${v + 2},${v + 5})`
+      const v = 58 + Math.floor(rand() * 24)
+      cCtx.fillStyle = `rgb(${v},${v + 4},${v + 10})`
       cCtx.fillRect(x + 2, y + 2, pw - 4, ph - 4)
 
-      const rv = 115 + Math.floor(rand() * 65)
+      const rv = 95 + Math.floor(rand() * 58)
       rCtx.fillStyle = `rgb(${rv},${rv},${rv})`
       rCtx.fillRect(x + 2, y + 2, pw - 4, ph - 4)
 
       // Сварной/стыковой шов
-      cCtx.strokeStyle = '#0d0e11'
+      cCtx.strokeStyle = '#1b1e25'
       cCtx.lineWidth = 3
       cCtx.strokeRect(x + 1.5, y + 1.5, pw - 3, ph - 3)
       bCtx.strokeStyle = '#303030'
@@ -162,11 +162,11 @@ export function createDarkSteelTextures() {
       for (let k = 0; k < 6; k++) {
         const rx = x + 12 + (k / 5) * (pw - 24)
         for (const ry of [y + 10, y + ph - 10]) {
-          bCtx.fillStyle = '#e8e8e8'
+          bCtx.fillStyle = '#f0f0f0'
           bCtx.beginPath()
           bCtx.arc(rx, ry, 3, 0, Math.PI * 2)
           bCtx.fill()
-          cCtx.fillStyle = '#2d3038'
+          cCtx.fillStyle = '#5a6272'
           cCtx.beginPath()
           cCtx.arc(rx, ry, 2.5, 0, Math.PI * 2)
           cCtx.fill()
@@ -208,11 +208,11 @@ export function createWetConcreteTextures() {
   const rCtx = rgh.getContext('2d')
   const rand = mulberry32(9001)
 
-  cCtx.fillStyle = '#101115'
+  cCtx.fillStyle = '#22252d'
   cCtx.fillRect(0, 0, w, h)
   bCtx.fillStyle = '#808080'
   bCtx.fillRect(0, 0, w, h)
-  rCtx.fillStyle = '#b4b4b4'
+  rCtx.fillStyle = '#a8a8a8'
   rCtx.fillRect(0, 0, w, h)
 
   // Влажные участки (низкая шероховатость -> чёткие тёплые отражения)
@@ -221,14 +221,14 @@ export function createWetConcreteTextures() {
     const y = rand() * h
     const rad = 28 + rand() * 95
     const grad = rCtx.createRadialGradient(x, y, rad * 0.1, x, y, rad)
-    const wet = rand() > 0.38 ? 38 : 195
+    const wet = rand() > 0.38 ? 34 : 185
     grad.addColorStop(0, `rgba(${wet},${wet},${wet},0.82)`)
     grad.addColorStop(1, `rgba(${wet},${wet},${wet},0)`)
     rCtx.fillStyle = grad
     rCtx.fillRect(x - rad, y - rad, rad * 2, rad * 2)
 
     const cGrad = cCtx.createRadialGradient(x, y, 4, x, y, rad)
-    const tint = wet < 80 ? 'rgba(6,7,9,0.55)' : 'rgba(26,28,33,0.22)'
+    const tint = wet < 80 ? 'rgba(14,16,20,0.45)' : 'rgba(52,56,66,0.28)'
     cGrad.addColorStop(0, tint)
     cGrad.addColorStop(1, 'rgba(0,0,0,0)')
     cCtx.fillStyle = cGrad
@@ -287,19 +287,19 @@ export function createSoftGlowTexture() {
 }
 
 /**
- * Процедурная карта окружения ночного цеха:
- * почти чёрный купол с приглушённым тёплым отсветом расплава снизу (без белых студийных софтбоксов).
+ * Процедурная карта окружения металлургического цеха:
+ * мягкие промышленные световые фонари сверху + тёплый отблеск печей по горизонту,
+ * чтобы сталь, чугун, кожух и трубы чётко ловили блики и читались в 3D на любом экране.
  */
 export function createFoundryEnvMap(renderer) {
   const pmrem = new THREE.PMREMGenerator(renderer)
   pmrem.compileEquirectangularShader()
 
   const envScene = new THREE.Scene()
-  envScene.background = new THREE.Color(0x070709)
+  envScene.background = new THREE.Color(0x161820)
 
-  // Приглушённые тёмные стены цеха и едва заметный тёплый отблеск от печей
   const room = new THREE.Mesh(
-    new THREE.SphereGeometry(20, 24, 16),
+    new THREE.SphereGeometry(20, 32, 20),
     new THREE.ShaderMaterial({
       side: THREE.BackSide,
       vertexShader: `
@@ -313,14 +313,25 @@ export function createFoundryEnvMap(renderer) {
         varying vec3 vPos;
         void main() {
           float y = vPos.y;
-          // Холодный почти чёрный верх цеха
-          vec3 col = mix(vec3(0.025, 0.027, 0.035), vec3(0.008, 0.009, 0.012), smoothstep(-0.2, 0.85, y));
-          // Слабый тёплый отблеск в нижней полусфере от соседних плавок и горячего горна
-          float hearthGlow = exp(-pow((y + 0.12) * 3.4, 2.0)) * (0.45 + 0.55 * max(0.0, vPos.z));
-          col += vec3(0.42, 0.14, 0.03) * hearthGlow * 0.48;
-          // Едва заметный стальной рефлекс сбоку для читаемости граней кожуха
-          float sideRim = pow(max(0.0, 1.0 - abs(y - 0.25) * 2.2), 2.5) * max(0.0, -vPos.x);
-          col += vec3(0.09, 0.10, 0.13) * sideRim * 0.45;
+          // Сдержанный графитово-стальной свод цеха
+          vec3 col = mix(vec3(0.14, 0.15, 0.19), vec3(0.08, 0.09, 0.12), smoothstep(-0.2, 0.85, y));
+
+          // Мягкие верхние световые полосы цеха (дают чёткие блики на металле и гранях)
+          float topStrip = smoothstep(0.45, 0.92, y) * (0.65 + 0.35 * sin(vPos.x * 6.0));
+          col += vec3(0.68, 0.72, 0.82) * topStrip * 0.75;
+
+          // Фронтальный мягкий рефлекс, чтобы сталь спереди не проваливалась в черноту
+          float frontKey = pow(max(0.0, vPos.z), 1.6) * smoothstep(-0.2, 0.6, y);
+          col += vec3(0.48, 0.50, 0.56) * frontKey * 0.55;
+
+          // Тёплый отблеск расплава и печей по горизонту
+          float hearthGlow = exp(-pow((y + 0.08) * 2.6, 2.0));
+          col += vec3(1.05, 0.46, 0.14) * hearthGlow * 0.65;
+
+          // Боковые контровые блики для объёма цилиндров (ковш, конвертер, кожух, трубы)
+          float sideRim = pow(abs(vPos.x), 2.2) * exp(-pow((y - 0.15) * 2.2, 2.0));
+          col += vec3(0.62, 0.45, 0.34) * sideRim * 0.65;
+
           gl_FragColor = vec4(col, 1.0);
         }
       `,

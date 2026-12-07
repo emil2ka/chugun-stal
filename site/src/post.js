@@ -21,12 +21,12 @@ export function createPostPipeline(renderer, scene, camera, width, height) {
   const composer = new EffectComposer(renderer, rt)
   composer.addPass(new RenderPass(scene, camera))
 
-  // Порог 1.05: избирательный bloom только на самом горячем ядре горна, струях фурм и искрах
+  // Порог 1.18: избирательный bloom только на самом горячем расплаве и искрах
   const bloomPass = new UnrealBloomPass(
     new THREE.Vector2(width, height),
-    0.34, // strength
-    0.38, // radius
-    1.05  // threshold
+    0.30, // strength
+    0.36, // radius
+    1.18  // threshold
   )
   composer.addPass(bloomPass)
 

@@ -365,21 +365,21 @@ export function buildBlastFurnace() {
     bumpMap: steelTex.bumpMap,
     bumpScale: 0.035,
     roughnessMap: steelTex.roughnessMap,
-    roughness: 0.56,
-    metalness: 0.82,
-    color: new THREE.Color(0x9ea5b0),
+    roughness: 0.48,
+    metalness: 0.72,
+    color: new THREE.Color(0xc2cad6),
   })
 
   const darkCastIronMat = new THREE.MeshStandardMaterial({
-    color: new THREE.Color(0x1f2127),
-    roughness: 0.62,
-    metalness: 0.78,
+    color: new THREE.Color(0x464c5a),
+    roughness: 0.52,
+    metalness: 0.68,
   })
 
   const bronzeTuyereMat = new THREE.MeshStandardMaterial({
-    color: new THREE.Color(0x7c5338),
-    roughness: 0.42,
-    metalness: 0.86,
+    color: new THREE.Color(0xb87e54),
+    roughness: 0.36,
+    metalness: 0.82,
   })
 
   // 1. Внешний стальной кожух (LatheGeometry с проёмом спереди)
