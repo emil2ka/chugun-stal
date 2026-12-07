@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ЛР №5 · Получение чугуна и стали</title>
+  <meta name="description" content="Интерактивная лабораторная работа №5: путь тонны металла — руда, доменная печь, чугун и три сталеплавильных агрегата">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%230a0a0c'/%3E%3Ccircle cx='16' cy='19' r='7' fill='%23ff6a1a'/%3E%3Ccircle cx='16' cy='20' r='3.5' fill='%23fff1d6'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-nZ5D_Lgx.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DrtcJGwA.css">
+</head>
+<body>
+  <canvas id="scene" aria-label="Ночной металлургический цех: путь тонны металла"></canvas>
+
+  <!-- 3D-привязанная выноска температурной зоны (видна в #domna и #plavka) -->
+  <svg id="callout-svg" class="callout-svg" aria-hidden="true">
+    <line id="callout-line-1" class="callout-line" x1="0" y1="0" x2="0" y2="0" />
+    <line id="callout-line-2" class="callout-line" x1="0" y1="0" x2="0" y2="0" />
+    <g id="callout-cross" class="callout-cross">
+      <line x1="-7" y1="0" x2="7" y2="0" />
+      <line x1="0" y1="-7" x2="0" y2="7" />
+    </g>
+  </svg>
+
+  <aside id="zone-callout" class="zone-callout" hidden aria-label="Температурная зона доменной печи">
+    <div class="zone-kicker">
+      <span id="zc-zone" class="mono-dim">[ЗАПЛЕЧИКИ]</span>
+      <span class="zone-sep">·</span>
+      <span id="zc-proc">НАУГЛЕРОЖИВАНИЕ</span>
+    </div>
+    <div id="zc-temp" class="zone-temp">1500 <span class="zone-unit">°C</span></div>
+    <div id="zc-rx" class="zone-formula">3Fe + 2CO → Fe₃C + CO₂</div>
+  </aside>
+
+  <!-- Верхняя строка (без имён авторов) -->
+  <header class="topbar no-print">
+    <div class="brand">
+      <span class="cross" aria-hidden="true">+</span>
+      <span>ЛР №5 · ЧУГУН И СТАЛЬ</span>
+    </div>
+    <div class="top-right">
+      <span id="fps-badge" class="fps-badge" hidden>60 FPS</span>
+      <button id="menu-btn" class="menu-btn" type="button" aria-expanded="false" aria-controls="stop-drawer" aria-label="Список остановок">
+        <span id="menu-counter" class="mono-dim">[00 / 15]</span>
+        <span class="menu-plus" aria-hidden="true">+</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Выдвижной список всех 16 остановок -->
+  <nav id="stop-drawer" class="stop-drawer no-print" hidden aria-label="Навигация по остановкам"></nav>
+
+  <!-- Точки-пороги справа -->
+  <nav id="stop-dots" class="stop-dots no-print" aria-label="Прогресс по остановкам"></nav>
+
+  <!-- Первый экран: «Удерживай, чтобы разжечь» -->
+  <section id="cover-gate" class="cover-gate no-print" aria-label="Разжечь доменную печь">
+    <div class="cover-inner">
+      <div class="cover-kicker mono-dim">ЛАБОРАТОРНАЯ РАБОТА №5 · ХИМИЯ</div>
+      <h1 class="cover-title">Путь тонны металла</h1>
+      <p class="cover-sub">От железной руды и кокса — через доменную печь к чугуну и стали</p>
+
+      <div class="ignite-wrap">
+        <button id="ignite-btn" class="ignite-btn" type="button">
+          <span class="ignite-bar"><span id="ignite-fill" class="ignite-fill"></span></span>
+          <span class="ignite-label">Удерживай, чтобы разжечь</span>
+          <span id="ignite-pct" class="ignite-pct mono">0%</span>
+        </button>
+        <div class="cover-hint mono-dim">или удерживай Enter / Пробел</div>
+        <button id="skip-btn" class="skip-btn" type="button">Войти без эффекта</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Компактная панель активной остановки (слева внизу на десктопе, нижние 45vh на телефоне) -->
+  <main id="stage-panel" class="stage-panel no-print" hidden></main>
+
+  <!-- Полноэкранный слой для вопросов, сравнения, теста и печатного отчёта А4 -->
+  <section id="overlay-panel" class="overlay-panel" hidden></section>
+
+  <!-- Fallback без WebGL: показывает статичный конспект из #otchet -->
+  <div id="webgl-fallback" class="webgl-fallback" hidden></div>
+
+</body>
+</html>
